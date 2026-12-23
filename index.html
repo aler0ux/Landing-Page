@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Alexandre Leroux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Computer science and mathematics student at McGill University, with experience in quantitative trading and numerical methods.">
+  <meta property="og:title" content="Alexandre Leroux">
+  <meta property="og:description" content="Computer science and mathematics student at McGill University, with experience in quantitative trading and numerical methods.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="head">
+    <nav class="wrap nav" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="wrap intro">
+      <div class="who">
+        <h1>Alexandre Leroux</h1>
+        <p>Computer science and mathematics at McGill University</p>
+      </div>
+    </div>
+    <canvas class="mesh" id="mesh" role="img" aria-label="Live simulation of ripples spreading across a surface"></canvas>
+  </header>
+  <div class="fade">
+    <div class="wrap">
+      <span>Click the surface to make ripples.</span>
+      <button id="mesh-play" type="button">Pause</button>
+    </div>
+  </div>
+
+  <main class="wrap main">
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article>
+          <img class="shot" src="images/pde-simulator.png" alt="3D surface plot of a computed solution on a ring-shaped domain">
+          <h3><a href="numerical-pde.html">PDE simulator</a></h3>
+          <p>A C++ program that solves the Poisson equation with the finite difference and finite element methods. The project page includes a simulator that runs in the browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="stack" id="research">
+      <h2>Research</h2>
+      <p>I haven’t published an academic paper yet, but I’m keen to do research in mathematics. If you’re interested in collaborating, email me at <a href="mailto:alexandre.leroux2@mail.mcgill.ca">alexandre.leroux2@mail.mcgill.ca</a>.</p>
+    </section>
+
+    <section id="background">
+      <h2>Background</h2>
+      <div class="pair background">
+
+        <div class="stack">
+          <h3>Pointus Partners</h3>
+          <p>Quantitative Trading Intern, Montreal<br><span class="soft">May 2024 to August 2026, part-time during terms and full-time in summers</span></p>
+          <ul>
+            <li>Developed and deployed a correlated equities market-making strategy.</li>
+            <li>Developed and deployed an ETF market-making strategy to meet commission requirements at an auxiliary broker.</li>
+            <li>Designed and optimized low-latency equity trading infrastructure in C#.</li>
+            <li>Debugged and fixed issues linked to the firm’s trading platform quickly and efficiently, ensuring smooth operations.</li>
+            <li>Researched and backtested trading strategies in Python.</li>
+          </ul>
+        </div>
+
+        <div class="stack">
+          <h3>McGill University</h3>
+          <p>B.Sc. Joint Major in Computer Science and Mathematics, Minor in Management<br><span class="soft">August 2024 to May 2027 (expected), GPA 3.85 / 4.00</span></p>
+          <p>Coursework includes partial differential equations, numerical analysis, linear optimization, concurrent programming, probability and statistical computing.</p>
+          <h3>Certification</h3>
+          <p>Capital Markets &amp; Securities Analyst (CMSA), Corporate Finance Institute<br><span class="soft">May 2025</span></p>
+        </div>
+
+        <div class="stack">
+          <h3>Programming</h3>
+          <p>Python (NumPy, SciPy, pandas), C++, C#, C, SQL, OCaml, Haskell</p>
+        </div>
+
+        <div class="stack">
+          <h3>Languages</h3>
+          <p>English and French, both fluent</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <a href="mailto:alexandre.leroux2@mail.mcgill.ca">alexandre.leroux2@mail.mcgill.ca</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+      <a href="https://github.com/aler0ux">GitHub</a>
+      <a href="https://www.linkedin.com/in/alex-leroux">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="js/solver.js"></script>
+  <script src="js/mesh.js"></script>
+  <script>
+    playButton(new Mesh(document.getElementById('mesh')), document.getElementById('mesh-play'));
+  </script>
+</body>
+</html>

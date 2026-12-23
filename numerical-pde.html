@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PDE simulator | Alexandre Leroux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A C++ program that solves the Poisson equation with the finite difference method and the finite element method.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="head">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="home" href="index.html">Alexandre Leroux</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="wrap title">
+      <h1>PDE simulator</h1>
+      <p>A C++ program that solves the Poisson equation with the finite difference method (FDM) and the finite element method (FEM). I built it to learn numerical methods for PDEs.</p>
+      <p><a href="https://github.com/aler0ux/Numerical-PDE">View the code</a></p>
+    </div>
+  </header>
+
+  <main class="wrap article">
+    <section class="stack">
+      <h2>Comparison of FEM and FDM</h2>
+      <p>The program solves −Δu = f on a 2D domain, with u = 0 on the boundary. For example, u can be the height of a membrane that is fixed at its edge and carries a load f.</p>
+      <p>Both methods use the same grid and compute u at each node. The difference is how they build the equations for the nodes.</p>
+      <div class="pair methods">
+        <div class="stack">
+          <svg viewBox="0 0 240 240" role="img" aria-label="A grid with one node joined to its four neighbours, forming a cross"><g class="line"><path d="M20 20V220M20 20H220"/><path d="M70 20V220M20 70H220"/><path d="M120 20V220M20 120H220"/><path d="M170 20V220M20 170H220"/><path d="M220 20V220M20 220H220"/></g><path class="bold" d="M70 120H170M120 70V170"/><circle cx="20" cy="220" r="3" class="dim"/><circle cx="20" cy="170" r="3" class="dim"/><circle cx="20" cy="120" r="3" class="dim"/><circle cx="20" cy="70" r="3" class="dim"/><circle cx="20" cy="20" r="3" class="dim"/><circle cx="70" cy="220" r="3" class="dim"/><circle cx="70" cy="170" r="3" class="dim"/><circle cx="70" cy="120" r="7"/><circle cx="70" cy="70" r="3" class="dim"/><circle cx="70" cy="20" r="3" class="dim"/><circle cx="120" cy="220" r="3" class="dim"/><circle cx="120" cy="170" r="7"/><circle cx="120" cy="120" r="7"/><circle cx="120" cy="70" r="7"/><circle cx="120" cy="20" r="3" class="dim"/><circle cx="170" cy="220" r="3" class="dim"/><circle cx="170" cy="170" r="3" class="dim"/><circle cx="170" cy="120" r="7"/><circle cx="170" cy="70" r="3" class="dim"/><circle cx="170" cy="20" r="3" class="dim"/><circle cx="220" cy="220" r="3" class="dim"/><circle cx="220" cy="170" r="3" class="dim"/><circle cx="220" cy="120" r="3" class="dim"/><circle cx="220" cy="70" r="3" class="dim"/><circle cx="220" cy="20" r="3" class="dim"/></svg>
+          <h3>Finite difference method (FDM)</h3>
+          <p>FDM approximates the derivatives at a node using the values at the node and its four neighbours.</p>
+          <pre><code>add(d, d, 4.0 / h2);
+add(d, left,  -1.0 / h2);
+add(d, right, -1.0 / h2);
+// same for down and up</code></pre>
+        </div>
+        <div class="stack">
+          <svg viewBox="0 0 240 240" role="img" aria-label="A grid cut into triangles, with the six triangles around one node shaded"><polygon class="area" points="70,170 120,170 170,120 170,70 120,70 70,120"/><g class="line"><path d="M20 20V220M20 20H220"/><path d="M70 20V220M20 70H220"/><path d="M120 20V220M20 120H220"/><path d="M170 20V220M20 170H220"/><path d="M220 20V220M20 220H220"/><path d="M20 220L70 170"/><path d="M20 170L70 120"/><path d="M20 120L70 70"/><path d="M20 70L70 20"/><path d="M70 220L120 170"/><path d="M70 170L120 120"/><path d="M70 120L120 70"/><path d="M70 70L120 20"/><path d="M120 220L170 170"/><path d="M120 170L170 120"/><path d="M120 120L170 70"/><path d="M120 70L170 20"/><path d="M170 220L220 170"/><path d="M170 170L220 120"/><path d="M170 120L220 70"/><path d="M170 70L220 20"/></g><polygon class="bold" points="70,170 120,170 170,120 170,70 120,70 70,120"/><path class="bold" d="M120 120L70 170M120 120L120 170M120 120L170 120M120 120L170 70M120 120L120 70M120 120L70 120"/><circle cx="20" cy="220" r="3" class="dim"/><circle cx="20" cy="170" r="3" class="dim"/><circle cx="20" cy="120" r="3" class="dim"/><circle cx="20" cy="70" r="3" class="dim"/><circle cx="20" cy="20" r="3" class="dim"/><circle cx="70" cy="220" r="3" class="dim"/><circle cx="70" cy="170" r="3" class="dim"/><circle cx="70" cy="120" r="3" class="dim"/><circle cx="70" cy="70" r="3" class="dim"/><circle cx="70" cy="20" r="3" class="dim"/><circle cx="120" cy="220" r="3" class="dim"/><circle cx="120" cy="170" r="3" class="dim"/><circle cx="120" cy="120" r="7"/><circle cx="120" cy="70" r="3" class="dim"/><circle cx="120" cy="20" r="3" class="dim"/><circle cx="170" cy="220" r="3" class="dim"/><circle cx="170" cy="170" r="3" class="dim"/><circle cx="170" cy="120" r="3" class="dim"/><circle cx="170" cy="70" r="3" class="dim"/><circle cx="170" cy="20" r="3" class="dim"/><circle cx="220" cy="220" r="3" class="dim"/><circle cx="220" cy="170" r="3" class="dim"/><circle cx="220" cy="120" r="3" class="dim"/><circle cx="220" cy="70" r="3" class="dim"/><circle cx="220" cy="20" r="3" class="dim"/></svg>
+          <h3>Finite element method (FEM)</h3>
+          <p>FEM divides the domain into triangles and approximates u by a linear function on each one. The equation for a node adds up the contributions of the triangles around it.</p>
+          <pre><code>k = (b[i]*b[j] + c[i]*c[j])
+    / (4.0 * area);
+add(corner[i], corner[j], k);</code></pre>
+        </div>
+      </div>
+      <p class="soft">The code is simplified from <a href="https://github.com/aler0ux/Numerical-PDE/blob/main/src/compare/Assemble.hpp">Assemble.hpp</a>.</p>
+    </section>
+    <section class="stack">
+      <h2>Differences in the results</h2>
+      <p>On a fine grid the two plots look the same, because both methods converge to the same solution. The difference is easiest to see on a coarse grid with a discontinuous f. FDM uses the value of f at the node, and FEM uses an average of f over the triangles around the node.</p>
+      <p>To see this in the simulator, select the plus domain and the sheer source, set both sliders to 16 and press Solve. The maximum of u, shown at the top of each colour bar, is 0.00871 for FDM and 0.00566 for FEM. With both sliders at 160, it is 0.0101 and 0.00985.</p>
+    </section>
+    <section class="stack">
+      <h2>Implementation</h2>
+      <p>Each method gives a sparse linear system. The program stores the matrix in compressed sparse row (CSR) format and solves the system with a preconditioned conjugate gradient solver. Both are implemented in the project without a linear algebra library.</p>
+      <p>Domains are defined by adding and subtracting rectangles and circles. This is the code for the donut domain:</p>
+      <pre><code>d.addShape(Circle{0.5, 0.5, 0.45});
+d.removeShape(Circle{0.5, 0.5, 0.25});</code></pre>
+    </section>
+    <details class="sim" id="simulator">
+      <summary>Poisson simulator</summary>
+      <p class="sim-note" id="sim-note">Loading the simulator…</p>
+      <div class="sim-root" id="sim-root"></div>
+    </details>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <a href="mailto:alexandre.leroux2@mail.mcgill.ca">alexandre.leroux2@mail.mcgill.ca</a>
+      <a href="resume.pdf">Resume (PDF)</a>
+      <a href="https://github.com/aler0ux">GitHub</a>
+      <a href="https://www.linkedin.com/in/alex-leroux">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    // The simulator is C++ compiled to WebAssembly. It loads the first time the window is opened.
+    const sim = document.getElementById('simulator');
+    const note = document.getElementById('sim-note');
+    const fail = () => { note.hidden = false; note.textContent = 'The simulator couldn’t load. Reload the page to try again.'; };
+    sim.addEventListener('toggle', () => {
+      const script = document.createElement('script');
+      script.src = 'js/poisson.js';
+      script.onerror = fail;
+      script.onload = () => createPoisson({ root: document.getElementById('sim-root') })
+        .then(() => { note.hidden = true; }, fail);
+      document.body.append(script);
+    }, { once: true });
+  </script>
+</body>
+</html>
