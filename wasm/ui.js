@@ -77,7 +77,7 @@ Module.ui = {
   // each plot, 54px beside it for the colour bar, and 50px above and below in total.
   panels: 2,
   viewSize(room) {
-    const n = this.panels, w = Math.max(room, 260 * n);
+    const n = this.panels, w = Math.max(room, (n > 2 ? 230 : 260) * n);
     const side = Math.min((w - 28 * (n + 1)) / n - 54, 560);
     return { w: Math.round(n * (side + 82) + 28), h: Math.round(side + 50) };
   },
