@@ -102,8 +102,14 @@
 
   <script src="js/solver.js"></script>
   <script src="js/mesh.js"></script>
+  <script src="js/wave-wasm.js"></script>
+  <script src="js/wasm-solver.js"></script>
   <script>
-    playButton(new Mesh(document.getElementById('mesh')), document.getElementById('mesh-play'));
+    // Use the C++ solver, or the JavaScript one if the browser can't run it.
+    (async () => {
+      const solver = await WasmWaveSolver.load().catch(() => new WaveSolver());
+      playButton(new Mesh(document.getElementById('mesh'), solver), document.getElementById('mesh-play'));
+    })();
   </script>
 </body>
 </html>
